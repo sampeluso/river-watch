@@ -1,0 +1,541 @@
+{
+  "run_started_at_utc": "2026-11-26T21:20:34.119903+00:00",
+  "towns": [
+    {
+      "town": "Clonmel",
+      "river": "Suir",
+      "requested_coordinates": {
+        "latitude": 52.3517,
+        "longitude": -7.69485
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.3517&longitude=-7.69485&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:34.374867+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.375,\"longitude\":-7.674988,\"generationtime_ms\":0.24116039276123047,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":19.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[29.13,29.13,29.83]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:34.121918+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:34.374867+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.375,\"longitude\":-7.674988,\"generationtime_ms\":0.24116039276123047,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":19.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[29.13,29.13,29.83]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 52.375,
+          "longitude": -7.674988
+        },
+        "distance_km": 2.9208493962364397,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 29.13,
+          "2026-11-27": 29.13,
+          "2026-11-28": 29.83
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.3517&longitude=-7.69485&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:35.335307+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.375,\"longitude\":-7.674988,\"generationtime_ms\":0.1481771469116211,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":19.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[32.19,30.12,28.99]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:35.122378+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:35.335307+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.375,\"longitude\":-7.674988,\"generationtime_ms\":0.1481771469116211,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":19.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[32.19,30.12,28.99]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 52.375,
+          "longitude": -7.674988
+        },
+        "distance_km": 2.9208493962364397,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 32.19,
+          "2020-01-02": 30.12,
+          "2020-01-03": 28.99
+        }
+      },
+      "max_forecast_m3s": 29.83,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Fermoy",
+      "river": "Blackwater",
+      "requested_coordinates": {
+        "latitude": 52.13905,
+        "longitude": -8.27547
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.13905&longitude=-8.27547&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:36.335842+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.125,\"longitude\":-8.274994,\"generationtime_ms\":0.06794929504394531,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":22.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.28,0.24,0.25]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:36.123367+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:36.335842+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.125,\"longitude\":-8.274994,\"generationtime_ms\":0.06794929504394531,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":22.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.28,0.24,0.25]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 52.125,
+          "longitude": -8.274994
+        },
+        "distance_km": 1.5626286793454363,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 0.28,
+          "2026-11-27": 0.24,
+          "2026-11-28": 0.25
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.13905&longitude=-8.27547&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:37.325038+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.125,\"longitude\":-8.274994,\"generationtime_ms\":0.07998943328857422,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":22.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.22,0.20,0.20]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:37.124001+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:37.325038+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.125,\"longitude\":-8.274994,\"generationtime_ms\":0.07998943328857422,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":22.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.22,0.20,0.20]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 52.125,
+          "longitude": -8.274994
+        },
+        "distance_km": 1.5626286793454363,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 0.22,
+          "2020-01-02": 0.2,
+          "2020-01-03": 0.2
+        }
+      },
+      "max_forecast_m3s": 0.28,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Mallow",
+      "river": "Blackwater",
+      "requested_coordinates": {
+        "latitude": 52.13272,
+        "longitude": -8.64119
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.13272&longitude=-8.64119&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:38.327684+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.125,\"longitude\":-8.624985,\"generationtime_ms\":0.17380714416503906,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":45.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[14.96,15.83,16.14]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:38.124924+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:38.327684+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.125,\"longitude\":-8.624985,\"generationtime_ms\":0.17380714416503906,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":45.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[14.96,15.83,16.14]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 52.125,
+          "longitude": -8.624985
+        },
+        "distance_km": 1.4001844504496082,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 14.96,
+          "2026-11-27": 15.83,
+          "2026-11-28": 16.14
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.13272&longitude=-8.64119&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:39.325688+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.125,\"longitude\":-8.624985,\"generationtime_ms\":0.1188516616821289,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":45.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[16.06,15.07,14.74]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:39.125888+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:39.325688+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.125,\"longitude\":-8.624985,\"generationtime_ms\":0.1188516616821289,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":45.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[16.06,15.07,14.74]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 52.125,
+          "longitude": -8.624985
+        },
+        "distance_km": 1.4001844504496082,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 16.06,
+          "2020-01-02": 15.07,
+          "2020-01-03": 14.74
+        }
+      },
+      "max_forecast_m3s": 16.14,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Bandon",
+      "river": "Bandon",
+      "requested_coordinates": {
+        "latitude": 51.74622,
+        "longitude": -8.73525
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=51.74622&longitude=-8.73525&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:40.331361+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":51.725006,\"longitude\":-8.724991,\"generationtime_ms\":0.07414817810058594,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":17.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.22,0.23,0.26]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:40.126234+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:40.331361+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":51.725006,\"longitude\":-8.724991,\"generationtime_ms\":0.07414817810058594,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":17.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.22,0.23,0.26]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 51.725006,
+          "longitude": -8.724991
+        },
+        "distance_km": 2.4624082383021273,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 0.22,
+          "2026-11-27": 0.23,
+          "2026-11-28": 0.26
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=51.74622&longitude=-8.73525&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:41.331333+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":51.725006,\"longitude\":-8.724991,\"generationtime_ms\":0.1614093780517578,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":17.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.31,0.30,0.30]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:41.126852+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:41.331333+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":51.725006,\"longitude\":-8.724991,\"generationtime_ms\":0.1614093780517578,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":17.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.31,0.30,0.30]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 51.725006,
+          "longitude": -8.724991
+        },
+        "distance_km": 2.4624082383021273,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 0.31,
+          "2020-01-02": 0.3,
+          "2020-01-03": 0.3
+        }
+      },
+      "max_forecast_m3s": 0.26,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Enniscorthy",
+      "river": "Slaney",
+      "requested_coordinates": {
+        "latitude": 52.50223,
+        "longitude": -6.56611
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.50223&longitude=-6.56611&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:42.339180+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.525,\"longitude\":-6.574997,\"generationtime_ms\":0.05257129669189453,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":3.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[8.55,8.53,9.12]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:42.127765+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:42.339180+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.525,\"longitude\":-6.574997,\"generationtime_ms\":0.05257129669189453,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":3.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[8.55,8.53,9.12]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 52.525,
+          "longitude": -6.574997
+        },
+        "distance_km": 2.602353438460159,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 8.55,
+          "2026-11-27": 8.53,
+          "2026-11-28": 9.12
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.50223&longitude=-6.56611&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:43.347982+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.525,\"longitude\":-6.574997,\"generationtime_ms\":0.06723403930664062,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":3.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[15.03,14.10,13.62]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:43.128263+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:43.347982+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.525,\"longitude\":-6.574997,\"generationtime_ms\":0.06723403930664062,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":3.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[15.03,14.10,13.62]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 52.525,
+          "longitude": -6.574997
+        },
+        "distance_km": 2.602353438460159,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 15.03,
+          "2020-01-02": 14.1,
+          "2020-01-03": 13.62
+        }
+      },
+      "max_forecast_m3s": 9.12,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Ennis",
+      "river": "Fergus",
+      "requested_coordinates": {
+        "latitude": 52.84649,
+        "longitude": -8.98928
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.84649&longitude=-8.98928&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:44.342175+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.825005,\"longitude\":-8.974991,\"generationtime_ms\":0.07557868957519531,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":5.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[3.89,3.73,4.15]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:44.128750+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:44.342175+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.825005,\"longitude\":-8.974991,\"generationtime_ms\":0.07557868957519531,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":5.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[3.89,3.73,4.15]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 52.825005,
+          "longitude": -8.974991
+        },
+        "distance_km": 2.574632902244348,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 3.89,
+          "2026-11-27": 3.73,
+          "2026-11-28": 4.15
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.84649&longitude=-8.98928&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:45.323804+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":52.825005,\"longitude\":-8.974991,\"generationtime_ms\":0.06115436553955078,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":5.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[2.89,2.73,2.78]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:45.129422+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:45.323804+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":52.825005,\"longitude\":-8.974991,\"generationtime_ms\":0.06115436553955078,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":5.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[2.89,2.73,2.78]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 52.825005,
+          "longitude": -8.974991
+        },
+        "distance_km": 2.574632902244348,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 2.89,
+          "2020-01-02": 2.73,
+          "2020-01-03": 2.78
+        }
+      },
+      "max_forecast_m3s": 4.15,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Athlone",
+      "river": "Shannon",
+      "requested_coordinates": {
+        "latitude": 53.42375,
+        "longitude": -7.94186
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=53.42375&longitude=-7.94186&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:46.330537+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":53.425003,\"longitude\":-7.924988,\"generationtime_ms\":0.2257823944091797,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":32.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.45,0.55,0.60]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:46.130339+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:46.330537+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":53.425003,\"longitude\":-7.924988,\"generationtime_ms\":0.2257823944091797,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":32.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[0.45,0.55,0.60]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 53.425003,
+          "longitude": -7.924988
+        },
+        "distance_km": 1.126575438440333,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 0.45,
+          "2026-11-27": 0.55,
+          "2026-11-28": 0.6
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=53.42375&longitude=-7.94186&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:47.342887+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":53.425003,\"longitude\":-7.924988,\"generationtime_ms\":0.09059906005859375,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":32.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.66,0.63,0.64]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:47.130981+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:47.342887+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":53.425003,\"longitude\":-7.924988,\"generationtime_ms\":0.09059906005859375,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":32.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[0.66,0.63,0.64]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 53.425003,
+          "longitude": -7.924988
+        },
+        "distance_km": 1.126575438440333,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 0.66,
+          "2020-01-02": 0.63,
+          "2020-01-03": 0.64
+        }
+      },
+      "max_forecast_m3s": 0.6,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    },
+    {
+      "town": "Carrick-on-Shannon",
+      "river": "Shannon",
+      "requested_coordinates": {
+        "latitude": 53.94302,
+        "longitude": -8.09592
+      },
+      "forecast": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=53.94302&longitude=-8.09592&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=forecast_v4&forecast_days=3",
+        "retrieved_at_utc": "2026-11-26T21:20:48.332119+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":53.925003,\"longitude\":-8.074997,\"generationtime_ms\":0.19121170043945312,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":39.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[21.65,33.04,34.08]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:48.131423+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:48.332119+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":53.925003,\"longitude\":-8.074997,\"generationtime_ms\":0.19121170043945312,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":39.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\"],\"river_discharge\":[21.65,33.04,34.08]}}",
+            "error": null
+          }
+        ],
+        "model": "forecast_v4",
+        "returned_coordinates": {
+          "latitude": 53.925003,
+          "longitude": -8.074997
+        },
+        "distance_km": 2.4268525663679297,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2026-11-26": 21.65,
+          "2026-11-27": 33.04,
+          "2026-11-28": 34.08
+        }
+      },
+      "historical": {
+        "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=53.94302&longitude=-8.09592&daily=river_discharge&timezone=GMT&cell_selection=nearest&models=consolidated_v4&start_date=2020-01-01&end_date=2020-01-03",
+        "retrieved_at_utc": "2026-11-26T21:20:49.704618+00:00",
+        "http_status": 200,
+        "response_body": "{\"latitude\":53.925003,\"longitude\":-8.074997,\"generationtime_ms\":0.8101463317871094,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":39.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[25.24,23.95,23.55]}}",
+        "errors": [],
+        "attempts": [
+          {
+            "started_at_utc": "2026-11-26T21:20:49.132077+00:00",
+            "retrieved_at_utc": "2026-11-26T21:20:49.704618+00:00",
+            "http_status": 200,
+            "response_body": "{\"latitude\":53.925003,\"longitude\":-8.074997,\"generationtime_ms\":0.8101463317871094,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":39.0,\"daily_units\":{\"time\":\"iso8601\",\"river_discharge\":\"m³/s\"},\"daily\":{\"time\":[\"2020-01-01\",\"2020-01-02\",\"2020-01-03\"],\"river_discharge\":[25.24,23.95,23.55]}}",
+            "error": null
+          }
+        ],
+        "model": "consolidated_v4",
+        "returned_coordinates": {
+          "latitude": 53.925003,
+          "longitude": -8.074997
+        },
+        "distance_km": 2.4268525663679297,
+        "unit": "m³/s",
+        "daily_discharge": {
+          "2020-01-01": 25.24,
+          "2020-01-02": 23.95,
+          "2020-01-03": 23.55
+        }
+      },
+      "max_forecast_m3s": 34.08,
+      "same_grid_cell": true,
+      "river_validation_status": "unvalidated"
+    }
+  ]
+}

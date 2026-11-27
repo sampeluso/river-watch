@@ -1,0 +1,1048 @@
+{
+  "source": "Open-Meteo Flood API; Copernicus CEMS GloFAS; CC BY 4.0 (Open-Meteo API data)",
+  "api_url": "https://flood-api.open-meteo.com/v1/flood",
+  "documentation_url": "https://open-meteo.com/en/docs/flood-api",
+  "licence_url": "https://open-meteo.com/en/license",
+  "model": "consolidated_v4",
+  "timezone": "GMT",
+  "cell_selection": "nearest",
+  "baseline_start": "2015-01-01",
+  "baseline_end": "2024-12-31",
+  "winter_extension_start": "2025-01-01",
+  "winter_extension_end": "2025-03-31",
+  "generated_at_utc": "2026-11-27T08:12:21.255973+00:00",
+  "latest_response_retrieved_at_utc": "2026-11-27T08:12:21.224079+00:00",
+  "limitations": "Modelled reanalysis. All grid cells are provisional; geographic reach and catchment matching are pending. January comparison suggests low bias for five towns, gauge reaches and drainage areas can differ, and two towns lack independent observations.",
+  "requests": [
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2015-01-01&end_date=2015-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:11.358922+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2015-01-01",
+      "end_date": "2015-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2016-01-01&end_date=2016-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:12.299362+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2016-01-01",
+      "end_date": "2016-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2017-01-01&end_date=2017-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:13.264357+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2017-01-01",
+      "end_date": "2017-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2018-01-01&end_date=2018-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:14.272719+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2018-01-01",
+      "end_date": "2018-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2019-01-01&end_date=2019-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:15.283825+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2019-01-01",
+      "end_date": "2019-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2020-01-01&end_date=2020-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:16.272058+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2020-01-01",
+      "end_date": "2020-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2021-01-01&end_date=2021-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:17.277655+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2021-01-01",
+      "end_date": "2021-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2022-01-01&end_date=2022-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:18.288045+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2022-01-01",
+      "end_date": "2022-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2023-01-01&end_date=2023-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:19.272997+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2023-01-01",
+      "end_date": "2023-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2024-01-01&end_date=2024-12-31",
+      "retrieved_at_utc": "2026-11-27T08:12:20.289211+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31"
+    },
+    {
+      "source_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.375,52.175003,52.125,51.775,52.525,52.825005,53.425003,53.925003&longitude=-7.674988,-8.274994,-8.624985,-8.724991,-6.574997,-9.024994,-7.974991,-8.074997&daily=river_discharge&models=consolidated_v4&timezone=GMT&cell_selection=nearest&start_date=2025-01-01&end_date=2025-03-31",
+      "retrieved_at_utc": "2026-11-27T08:12:21.224079+00:00",
+      "cache_hit": false,
+      "town_checks": {
+        "Clonmel": {
+          "returned_coordinates": {
+            "latitude": 52.375,
+            "longitude": -7.674988
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Fermoy": {
+          "returned_coordinates": {
+            "latitude": 52.175003,
+            "longitude": -8.274994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Mallow": {
+          "returned_coordinates": {
+            "latitude": 52.125,
+            "longitude": -8.624985
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Bandon": {
+          "returned_coordinates": {
+            "latitude": 51.775,
+            "longitude": -8.724991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Enniscorthy": {
+          "returned_coordinates": {
+            "latitude": 52.525,
+            "longitude": -6.574997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Ennis": {
+          "returned_coordinates": {
+            "latitude": 52.825005,
+            "longitude": -9.024994
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Athlone": {
+          "returned_coordinates": {
+            "latitude": 53.425003,
+            "longitude": -7.974991
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        },
+        "Carrick-on-Shannon": {
+          "returned_coordinates": {
+            "latitude": 53.925003,
+            "longitude": -8.074997
+          },
+          "absent_dates": 0,
+          "null_values": 0,
+          "invalid_values": 0
+        }
+      },
+      "start_date": "2025-01-01",
+      "end_date": "2025-03-31"
+    }
+  ],
+  "clonmel_p99_check": {
+    "sorted_linear_interpolation_m3s": 129.32,
+    "pandas_m3s": 129.32,
+    "match": true,
+    "baseline_complete": true
+  },
+  "expected_records_per_town": 3653,
+  "expected_records_total": 29224,
+  "valid_records_total": 29224,
+  "towns": [
+    {
+      "town": "Clonmel",
+      "river": "Suir",
+      "model_latitude": 52.375,
+      "model_longitude": -7.674988,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 32.77788119353956,
+      "maximum_m3s": 219.8,
+      "p95_m3s": 77.23199999999993,
+      "p99_m3s": 129.32
+    },
+    {
+      "town": "Fermoy",
+      "river": "Blackwater",
+      "model_latitude": 52.175003,
+      "model_longitude": -8.274994,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 30.295275116342733,
+      "maximum_m3s": 214.77,
+      "p95_m3s": 72.62,
+      "p99_m3s": 119.90320000000001
+    },
+    {
+      "town": "Mallow",
+      "river": "Blackwater",
+      "model_latitude": 52.125,
+      "model_longitude": -8.624985,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 18.2025814399124,
+      "maximum_m3s": 148.62,
+      "p95_m3s": 44.16399999999992,
+      "p99_m3s": 70.03000000000002
+    },
+    {
+      "town": "Bandon",
+      "river": "Bandon",
+      "model_latitude": 51.775,
+      "model_longitude": -8.724991,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 7.795488639474404,
+      "maximum_m3s": 77.16,
+      "p95_m3s": 20.569999999999965,
+      "p99_m3s": 36.534800000000004
+    },
+    {
+      "town": "Enniscorthy",
+      "river": "Slaney",
+      "model_latitude": 52.525,
+      "model_longitude": -6.574997,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 13.216548042704627,
+      "maximum_m3s": 122.03,
+      "p95_m3s": 29.437999999999974,
+      "p99_m3s": 49.1728
+    },
+    {
+      "town": "Ennis",
+      "river": "Fergus",
+      "model_latitude": 52.825005,
+      "model_longitude": -9.024994,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 13.123755817136601,
+      "maximum_m3s": 80.85,
+      "p95_m3s": 31.61199999999997,
+      "p99_m3s": 46.42080000000001
+    },
+    {
+      "town": "Athlone",
+      "river": "Shannon",
+      "model_latitude": 53.425003,
+      "model_longitude": -7.974991,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 78.42794415548865,
+      "maximum_m3s": 254.27,
+      "p95_m3s": 145.82199999999975,
+      "p99_m3s": 210.0952
+    },
+    {
+      "town": "Carrick-on-Shannon",
+      "river": "Shannon",
+      "model_latitude": 53.925003,
+      "model_longitude": -8.074997,
+      "validation_status": "provisional",
+      "expected_count": 3653,
+      "valid_count": 3653,
+      "missing_count": 0,
+      "completeness_pct": 100.0,
+      "baseline_complete": true,
+      "mean_m3s": 28.39581713660006,
+      "maximum_m3s": 216.27,
+      "p95_m3s": 66.45,
+      "p99_m3s": 96.05
+    }
+  ]
+}

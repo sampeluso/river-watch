@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 303 112" role="img" aria-labelledby="title">
+  <title id="title">River Watch</title>
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FFC107"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0C7ED9"/><stop offset="1" stop-color="#07548D"/></linearGradient>
+  </defs>
+  <path fill="url(#sun)" d="M15 51a34 34 0 0 1 65-13L44 55Z"/>
+  <path fill="#FFC107" d="M12 44h8m-1-14 6 4m9-13 3 6" stroke="#FFC107" stroke-width="2.25" stroke-linecap="round"/>
+  <path fill="#389944" d="M6 71c9-20 24-29 41-25 12 3 18 9 29 11-20 2-32 10-43 17Z"/>
+  <path fill="#1B8A3D" d="M7 78c12-16 30-21 51-19-7 4-14 7-22 12-8 5-15 9-25 12Z"/>
+  <path fill="#F6F3E6" d="M10 84c13-17 33-23 64-26-14 6-27 12-23 18 4 5 26-3 43 0 12 2 20 7 26 16-17-7-35-5-50 0-24 9-47 11-58-1Z"/>
+  <path fill="url(#water)" d="M13 86c12-15 31-22 59-26-17 5-30 14-24 20 6 6 22 0 38 0 15 0 25 4 33 12-19-7-35-4-50 2-24 9-46 8-56-2Z"/>
+  <path fill="#FF7A00" d="M49 103c23-3 42-16 64-9l8 4c-24-6-42 6-72 5Z"/>
+  <path d="M72 63c9-6 15-13 18-23" fill="none" stroke="#1B8A3D" stroke-linecap="round" stroke-width="5"/>
+  <path fill="#1B8A3D" stroke="#F6F3E6" stroke-width="1.7" stroke-linejoin="round" d="M90 42c-18-1-25-8-24-17 1-7 11-10 17-4-3-10 4-17 11-16 9 1 12 10 5 20 8-7 18-3 19 5 2 10-9 14-28 12Z"/>
+  <path d="M91 39c2-5 3-11 4-17m-4 17-11-11m11 11 13-7" fill="none" stroke="#C9E8B6" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="#0B2D4D" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.5">
+    <text x="132" y="50">River</text><text x="132" y="96">Watch</text>
+  </g>
+</svg>

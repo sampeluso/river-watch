@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="overview" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></symbol>
+  <symbol id="tonights-plan" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 4h6v4H9zM8 14l2 2 5-5"/></symbol>
+  <symbol id="team-resources" viewBox="0 0 24 24"><path d="M3 20v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2m3-6a4 4 0 0 1 4 4v2M15 4a3 3 0 0 1 0 6"/><circle cx="8.5" cy="7" r="3"/></symbol>
+  <symbol id="weather-warnings" viewBox="0 0 24 24"><path d="M5 18h14l-2-3V9A5 5 0 0 0 7 9v6Zm5 2a2 2 0 0 0 4 0M12 3V2"/></symbol>
+  <symbol id="historical-analysis" viewBox="0 0 24 24"><path d="M3 4v16h18M8 16v-4m5 4V8m5 8V5"/></symbol>
+  <symbol id="ai-assistant" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2ZM8 10h8m-8 3h5"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="m9 3-.7 2.5-2.4 1.4L3.5 6l-2 3.5L3.4 11v2l-1.9 1.5 2 3.5 2.4-.9 2.4 1.4L9 21h4l.7-2.5 2.4-1.4 2.4.9 2-3.5-1.9-1.5v-2l1.9-1.5-2-3.5-2.4.9-2.4-1.4L13 3Z"/><circle cx="11" cy="12" r="3"/></symbol>
+</svg>

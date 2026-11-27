@@ -1,0 +1,933 @@
+{
+  "source": "Open-Meteo Flood API; Copernicus CEMS GloFAS; CC BY 4.0 (Open-Meteo API data)",
+  "api_url": "https://flood-api.open-meteo.com/v1/flood",
+  "documentation_url": "https://open-meteo.com/en/docs/flood-api",
+  "licence_url": "https://open-meteo.com/en/license",
+  "model": "consolidated_v4",
+  "timezone": "GMT",
+  "cell_selection": "nearest",
+  "baseline_start": "2015-01-01",
+  "baseline_end": "2024-12-31",
+  "winter_extension_start": "2025-01-01",
+  "winter_extension_end": "2025-03-31",
+  "generated_at_utc": "2026-11-27T08:12:21.255973+00:00",
+  "latest_response_retrieved_at_utc": "2026-11-27T08:12:21.224079+00:00",
+  "limitations": "Modelled reanalysis. All grid cells are provisional; geographic reach and catchment matching are pending. January comparison suggests low bias for five towns, gauge reaches and drainage areas can differ, and two towns lack independent observations.",
+  "rule": 8,
+  "interpretation": "High-flow event frequency alone cannot establish damage or the need for permanent flood defences.",
+  "ranking": {
+    "status": "complete",
+    "most_events": 11,
+    "towns": [
+      "Clonmel",
+      "Mallow",
+      "Ennis"
+    ]
+  },
+  "towns": [
+    {
+      "town": "Clonmel",
+      "river": "Suir",
+      "model_latitude": 52.375,
+      "model_longitude": -7.674988,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 129.32,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        }
+      ],
+      "total_events": 11,
+      "first_four_events": 2,
+      "last_four_events": 6,
+      "last_four_had_more": true
+    },
+    {
+      "town": "Fermoy",
+      "river": "Blackwater",
+      "model_latitude": 52.175003,
+      "model_longitude": -8.274994,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 119.90320000000001,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        }
+      ],
+      "total_events": 9,
+      "first_four_events": 1,
+      "last_four_events": 5,
+      "last_four_had_more": true
+    },
+    {
+      "town": "Mallow",
+      "river": "Blackwater",
+      "model_latitude": 52.125,
+      "model_longitude": -8.624985,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 70.03000000000002,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        }
+      ],
+      "total_events": 11,
+      "first_four_events": 2,
+      "last_four_events": 6,
+      "last_four_had_more": true
+    },
+    {
+      "town": "Bandon",
+      "river": "Bandon",
+      "model_latitude": 51.775,
+      "model_longitude": -8.724991,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 36.534800000000004,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        }
+      ],
+      "total_events": 8,
+      "first_four_events": 2,
+      "last_four_events": 4,
+      "last_four_had_more": true
+    },
+    {
+      "town": "Enniscorthy",
+      "river": "Slaney",
+      "model_latitude": 52.525,
+      "model_longitude": -6.574997,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 49.1728,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        }
+      ],
+      "total_events": 5,
+      "first_four_events": 3,
+      "last_four_events": 1,
+      "last_four_had_more": false
+    },
+    {
+      "town": "Ennis",
+      "river": "Fergus",
+      "model_latitude": 52.825005,
+      "model_longitude": -9.024994,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 46.42080000000001,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 4,
+          "observed_high_flow_segments": 4,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        }
+      ],
+      "total_events": 11,
+      "first_four_events": 6,
+      "last_four_events": 4,
+      "last_four_had_more": false
+    },
+    {
+      "town": "Athlone",
+      "river": "Shannon",
+      "model_latitude": 53.425003,
+      "model_longitude": -7.974991,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 210.0952,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        }
+      ],
+      "total_events": 0,
+      "first_four_events": 0,
+      "last_four_events": 0,
+      "last_four_had_more": false
+    },
+    {
+      "town": "Carrick-on-Shannon",
+      "river": "Shannon",
+      "model_latitude": 53.925003,
+      "model_longitude": -8.074997,
+      "validation_status": "provisional",
+      "p99_threshold_m3s": 96.05,
+      "winters": [
+        {
+          "winter": "2016/17",
+          "start_date": "2016-10-01",
+          "end_date": "2017-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2017/18",
+          "start_date": "2017-10-01",
+          "end_date": "2018-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2018/19",
+          "start_date": "2018-10-01",
+          "end_date": "2019-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2019/20",
+          "start_date": "2019-10-01",
+          "end_date": "2020-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 2,
+          "observed_high_flow_segments": 2,
+          "status": "complete"
+        },
+        {
+          "winter": "2020/21",
+          "start_date": "2020-10-01",
+          "end_date": "2021-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 3,
+          "observed_high_flow_segments": 3,
+          "status": "complete"
+        },
+        {
+          "winter": "2021/22",
+          "start_date": "2021-10-01",
+          "end_date": "2022-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        },
+        {
+          "winter": "2022/23",
+          "start_date": "2022-10-01",
+          "end_date": "2023-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2023/24",
+          "start_date": "2023-10-01",
+          "end_date": "2024-03-31",
+          "expected_days": 183,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 0,
+          "observed_high_flow_segments": 0,
+          "status": "complete"
+        },
+        {
+          "winter": "2024/25",
+          "start_date": "2024-10-01",
+          "end_date": "2025-03-31",
+          "expected_days": 182,
+          "missing_days": 0,
+          "missing_dates": [],
+          "event_count": 1,
+          "observed_high_flow_segments": 1,
+          "status": "complete"
+        }
+      ],
+      "total_events": 9,
+      "first_four_events": 4,
+      "last_four_events": 2,
+      "last_four_had_more": false
+    }
+  ]
+}

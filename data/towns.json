@@ -1,0 +1,406 @@
+[
+  {
+    "town": "Clonmel",
+    "county": "Tipperary",
+    "river": "Suir",
+    "requested_coordinates": {
+      "latitude": 52.3517,
+      "longitude": -7.69485,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Gashouse Bridge",
+      "original_irish_grid": {
+        "easting": 220843,
+        "northing": 122228,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "16011",
+      "name": "Clonmel"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/22118007/gashouse-bridge-waterford-road-burgagery-lands-west-clonmel-tipperary-south",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/22118007/gashouse-bridge-waterford-road-burgagery-lands-west-clonmel-tipperary-south",
+      "opw_station": "https://waterlevel.ie/0000016011/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api",
+      "catchment_area": "https://www.epa.ie/publications/research/reports/EPA-RR-203-final-web-3.pdf"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 52.375,
+      "longitude": -7.674988,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 34.44,
+      "gauge_mean_m3s": 76.58,
+      "pearson_r": 0.94,
+      "gauge_station_id": "16011"
+    }
+  },
+  {
+    "town": "Fermoy",
+    "county": "Cork",
+    "river": "Blackwater",
+    "requested_coordinates": {
+      "latitude": 52.13905,
+      "longitude": -8.27547,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Kent Bridge",
+      "original_irish_grid": {
+        "easting": 181189,
+        "northing": 98556,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "18107",
+      "name": "Fermoy Bridge D/S"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/20821054/fermoy-bridge-fermoy-county-cork",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/20821054/fermoy-bridge-fermoy-county-cork",
+      "opw_station": "https://waterlevel.ie/0000018107/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 52.175003,
+      "longitude": -8.274994,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 31.87,
+      "gauge_mean_m3s": 45.24,
+      "pearson_r": 0.76,
+      "gauge_station_id": "18003"
+    }
+  },
+  {
+    "town": "Mallow",
+    "county": "Cork",
+    "river": "Blackwater",
+    "requested_coordinates": {
+      "latitude": 52.13272,
+      "longitude": -8.64119,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Mallow Bridge",
+      "original_irish_grid": {
+        "easting": 156143,
+        "northing": 98010,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "18055",
+      "name": "Mallow Railway Bridge"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/20816010/mallow-bridge-bridge-street-mallow-mallow-cork",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/20816010/mallow-bridge-bridge-street-mallow-mallow-cork",
+      "opw_station": "https://waterlevel.ie/0000018055/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 52.125,
+      "longitude": -8.624985,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 19.37,
+      "gauge_mean_m3s": 45.24,
+      "pearson_r": 0.78,
+      "gauge_station_id": "18003"
+    }
+  },
+  {
+    "town": "Bandon",
+    "county": "Cork",
+    "river": "Bandon",
+    "requested_coordinates": {
+      "latitude": 51.74622,
+      "longitude": -8.73525,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Bandon Bridge",
+      "original_irish_grid": {
+        "easting": 149268,
+        "northing": 55066,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "20001",
+      "name": "Bandon"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/20844063/bandon-bridge-coolfadda-bandon-co-cork",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/20844063/bandon-bridge-coolfadda-bandon-co-cork",
+      "opw_station": "https://waterlevel.ie/0000020001/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 51.775,
+      "longitude": -8.724991,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 9.66,
+      "gauge_mean_m3s": 24.89,
+      "pearson_r": 0.71,
+      "gauge_station_id": "20002"
+    }
+  },
+  {
+    "town": "Enniscorthy",
+    "county": "Wexford",
+    "river": "Slaney",
+    "requested_coordinates": {
+      "latitude": 52.50223,
+      "longitude": -6.56611,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Enniscorthy Bridge",
+      "original_irish_grid": {
+        "easting": 297421,
+        "northing": 139902,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "12002",
+      "name": "Enniscorthy"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/15603154/enniscorthy-bridge-enniscorthy-enniscorthy-wexford",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/15603154/enniscorthy-bridge-enniscorthy-enniscorthy-wexford",
+      "opw_station": "https://waterlevel.ie/0000012002/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 52.525,
+      "longitude": -6.574997,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 15.48,
+      "gauge_mean_m3s": 27.33,
+      "pearson_r": 0.91,
+      "gauge_station_id": "12001"
+    }
+  },
+  {
+    "town": "Ennis",
+    "county": "Clare",
+    "river": "Fergus",
+    "requested_coordinates": {
+      "latitude": 52.84649,
+      "longitude": -8.98928,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Mill Road causeway",
+      "original_irish_grid": {
+        "easting": 133395,
+        "northing": 177703,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "27066",
+      "name": "Ennis Bridge"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/20004025/mill-road-lifford-ennis-clare",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/20004025/mill-road-lifford-ennis-clare",
+      "opw_station": "https://waterlevel.ie/0000027066/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 52.825005,
+      "longitude": -9.024994,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "reported",
+      "model_mean_m3s": 15.7,
+      "gauge_mean_m3s": 15.06,
+      "pearson_r": 0.58,
+      "gauge_station_id": "27002"
+    }
+  },
+  {
+    "town": "Athlone",
+    "county": "Westmeath",
+    "river": "Shannon",
+    "requested_coordinates": {
+      "latitude": 53.42375,
+      "longitude": -7.94186,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Town Bridge",
+      "original_irish_grid": {
+        "easting": 203914,
+        "northing": 241491,
+        "crs": "EPSG:29903"
+      }
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "26027",
+      "name": "Athlone"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/15000010/town-bridge-athlone-and-bigmeadow-athlone-co-westmeath",
+      "coordinates": "https://www.buildingsofireland.ie/buildings-search/building/15000010/town-bridge-athlone-and-bigmeadow-athlone-co-westmeath",
+      "opw_station": "https://waterlevel.ie/0000026027/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 53.425003,
+      "longitude": -7.974991,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "no_usable_independent_observations",
+      "model_mean_m3s": null,
+      "gauge_mean_m3s": null,
+      "pearson_r": null,
+      "gauge_station_id": null
+    }
+  },
+  {
+    "town": "Carrick-on-Shannon",
+    "county": "Leitrim",
+    "river": "Shannon",
+    "requested_coordinates": {
+      "latitude": 53.94302,
+      "longitude": -8.09592,
+      "crs": "EPSG:4326"
+    },
+    "coordinate_reference": {
+      "crossing": "Carrick Bridge"
+    },
+    "returned_api_coordinates": null,
+    "sample_daily_discharge_m3s": null,
+    "opw_station": {
+      "id": "26324",
+      "name": "Carrick-On-Shannon"
+    },
+    "source_references": {
+      "crossing": "https://www.buildingsofireland.ie/buildings-search/building/30813001/carrick-on-shannon-bridge-townparks-county-leitrim",
+      "coordinates": "https://www.geograph.org.uk/photo/8106427",
+      "opw_station": "https://waterlevel.ie/0000026324/",
+      "flood_api_documentation": "https://open-meteo.com/en/docs/flood-api"
+    },
+    "validation": {
+      "status": "unvalidated",
+      "crossing": "documented",
+      "api_sample": "connection_failed",
+      "model_river": "unverified",
+      "independent_discharge_comparison": "pending"
+    },
+    "model_grid_coordinates": {
+      "latitude": 53.925003,
+      "longitude": -8.074997,
+      "crs": "EPSG:4326"
+    },
+    "model_grid_status": "provisional",
+    "january_2020_comparison": {
+      "source": "Project author supplied comparison results",
+      "status": "no_usable_independent_observations",
+      "model_mean_m3s": null,
+      "gauge_mean_m3s": null,
+      "pearson_r": null,
+      "gauge_station_id": null
+    }
+  }
+]
