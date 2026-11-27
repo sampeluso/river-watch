@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>River Watch · Flood Response Intelligence Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/river-watch-icon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js" integrity="sha256-7MPNHuuMNNIXjj9Z/WPsWj2ENYwRcwrwuZWNyIbXZSo=" crossorigin="anonymous" defer></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+  <script src="./weather-warnings.js" defer></script>
+  <script src="./river-forecast.js" defer></script>
+  <script src="./flood-rules.js" defer></script>
+  <script src="./plan-ui.js" defer></script>
+  <script src="./ai-assistant.js" defer></script>
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside class="dashboard-sidebar">
+    <div class="dashboard-brand">
+      <img class="sidebar-logo" src="./assets/brand/river-watch-reversed.svg" alt="" width="303" height="112">
+      <div><h1 class="visually-hidden">River Watch</h1><p>Flood Response Intelligence Dashboard</p></div>
+    </div>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview" data-view="overview" aria-current="page"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#overview"></use></svg><span>Overview</span></a>
+      <a href="#tonights-plan" data-view="tonights-plan"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#tonights-plan"></use></svg><span>Tonight’s Plan</span></a>
+      <a href="#team-resources" data-view="team-resources"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#team-resources"></use></svg><span>Team Resources</span></a>
+      <a href="#weather-warnings" data-view="weather-warnings"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#weather-warnings"></use></svg><span>Weather Warnings</span></a>
+      <a href="#historical-analysis" data-view="historical-analysis"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#historical-analysis"></use></svg><span>Historical Analysis</span></a>
+      <a href="#ai-assistant" data-view="ai-assistant"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#ai-assistant"></use></svg><span>AI Assistant</span></a>
+      <a href="#settings" data-view="settings"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="./assets/brand/navigation-icons.svg#settings"></use></svg><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-meta"><a href="./evidence/data-sources.md">Data sources</a><a href="./README.md">Project methodology</a></div>
+  </aside>
+  <main id="main-content" tabindex="-1">
+    <aside class="prototype-banner"><strong>Academic prototype. AI can make mistakes; a person makes the final decision.</strong>
+      <span>River model cells are provisional. The Duty Officer makes the final decision.</span></aside>
+    <section id="overview" class="dashboard-view overview-view" aria-labelledby="overview-heading">
+      <header class="overview-hero">
+        <div><h2 id="overview-heading">Flood response overview</h2>
+        <p>Live river conditions, weather warnings and operational readiness.</p></div>
+        <button id="overview-refresh" type="button">Refresh live data</button>
+      </header>
+      <div class="kpi-grid" aria-label="Flood response indicators">
+        <article class="kpi-card kpi-teal"><span>Towns monitored</span><strong id="kpi-monitored">—</strong></article>
+        <article class="kpi-card kpi-normal"><span>Normal</span><strong id="kpi-normal">—</strong></article>
+        <article class="kpi-card kpi-standby"><span>Standby</span><strong id="kpi-standby">—</strong></article>
+        <article class="kpi-card kpi-barriers"><span>Barriers required</span><strong id="kpi-barriers">—</strong></article>
+        <article class="kpi-card kpi-teal"><span>Available crews</span><strong id="kpi-crews">—</strong></article>
+        <article class="kpi-card kpi-review"><span>Resource constraints</span><strong id="kpi-constraints">—</strong></article>
+      </div>
+      <p id="overview-status" class="dashboard-note" role="status">Waiting for the first plan.</p>
+      <div class="overview-grid">
+        <article class="dashboard-card map-card" aria-labelledby="map-heading">
+          <header class="section-header"><h3 id="map-heading">Town response map</h3>
+            <span class="muted">Original town crossings</span></header>
+          <div id="town-map" class="town-map" aria-label="Interactive map of monitored towns in Ireland"></div>
+          <p id="map-status" class="muted" role="status">Loading map…</p>
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-normal"></i>Normal</span><span><i class="legend-standby"></i>Standby</span>
+            <span><i class="legend-barriers"></i>Barriers</span><span><i class="legend-review"></i>Unavailable / review needed</span>
+          </div>
+        </article>
+        <article class="dashboard-card" aria-labelledby="connections-heading">
+          <h3 id="connections-heading">Live connections</h3>
+          <ul id="overview-sources" class="source-list"><li>Waiting for the first retrieval.</li></ul>
+          <p class="muted">Retrieval times are shown in Ireland time.</p>
+        </article>
+      </div>
+    </section>
+    <section id="team-resources" class="dashboard-view" aria-labelledby="team-heading" hidden>
+      <div class="section-header">
+        <h2 id="team-heading">Team resources</h2>
+        <button id="refresh-team-data" type="button">Refresh Team Data</button>
+      </div>
+      <dl class="connection-details">
+        <dt>Data source</dt>
+        <dd><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_8rDGddonrq__obYH8rbS4yHjvevt1W_KAHdKefS32dXfPmrKQ2kH1mmGowtCZ_hewmRBm6pkuNd6/pub?gid=0&amp;single=true&amp;output=csv">Published Google Sheet (CSV)</a></dd>
+        <dt>Last successful retrieval</dt>
+        <dd><time id="last-retrieved">Never</time></dd>
+        <dt>Connection status</dt>
+        <dd id="team-status" role="status">Waiting to connect.</dd>
+      </dl>
+      <div id="team-table-region" class="table-region" role="region" aria-label="Team resources table" tabindex="0" hidden>
+        <table class="team-table" aria-labelledby="team-heading">
+          <thead>
+            <tr>
+              <th scope="col">Town</th>
+              <th scope="col">County</th>
+              <th scope="col">River</th>
+              <th scope="col">Crew based here</th>
+              <th scope="col">Barrier sets</th>
+              <th scope="col">Pumps</th>
+              <th scope="col">Sandbags</th>
+              <th scope="col">Staff on call</th>
+              <th scope="col">Flow override (m³/s)</th>
+              <th scope="col">Warning override</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="team-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="weather-warnings" class="dashboard-view" aria-labelledby="weather-heading" hidden>
+      <div class="section-header">
+        <h2 id="weather-heading">Weather Warnings</h2>
+        <button id="refresh-weather-warnings" type="button">Refresh Weather Warnings</button>
+      </div>
+      <dl class="connection-details">
+        <dt>Data source</dt>
+        <dd><a href="https://www.met.ie/Open_Data/json/warning_IRELAND.json">Met Éireann warning feed</a></dd>
+        <dt>Last successful retrieval</dt>
+        <dd><time id="weather-last-retrieved">Never</time></dd>
+        <dt>Connection status</dt>
+        <dd id="weather-status" role="status">Waiting to connect.</dd>
+      </dl>
+      <div class="table-region" role="region" aria-label="Town weather warnings" tabindex="0">
+        <table class="weather-table" aria-labelledby="weather-heading">
+          <thead>
+            <tr>
+              <th scope="col">Town</th>
+              <th scope="col">Counties</th>
+              <th scope="col">Active warning</th>
+              <th scope="col">Future warnings</th>
+            </tr>
+          </thead>
+          <tbody id="weather-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="tonights-plan" class="dashboard-view" aria-labelledby="plan-heading" hidden>
+      <div class="section-header">
+        <h2 id="plan-heading">Tonight’s Plan</h2>
+        <button id="refresh-all-data" type="button">Refresh All Data and Calculate Plan</button>
+      </div>
+      <p>The Duty Officer decides by 16:00 Ireland time. River Watch provides recommendations and records decisions. No crews are dispatched from this page.</p>
+      <p id="plan-status" role="status">Waiting for live data.</p>
+      <p id="plan-sources"></p>
+      <div class="table-region" role="region" aria-label="Tonight’s town recommendations" tabindex="0">
+        <table class="plan-table" aria-labelledby="plan-heading">
+          <thead><tr>
+            <th scope="col">Town and river</th>
+            <th scope="col">Forecast and thresholds</th>
+            <th scope="col">Weather warnings</th>
+            <th scope="col">Recommendation</th>
+            <th scope="col">Crew and resources</th>
+            <th scope="col">Decision details</th>
+          </tr></thead>
+          <tbody id="plan-rows"></tbody>
+        </table>
+      </div>
+      <h3>Crew allocation</h3>
+      <ul id="plan-crews"></ul>
+      <h3>Duty Officer decision</h3>
+      <form id="officer-decision">
+        <label>Town
+          <select name="town">
+            <option>Clonmel</option>
+            <option>Fermoy</option>
+            <option>Mallow</option>
+            <option>Bandon</option>
+            <option>Enniscorthy</option>
+            <option>Ennis</option>
+            <option>Athlone</option>
+            <option>Carrick-on-Shannon</option>
+          </select>
+        </label>
+        <label>Decision
+          <select name="decision"><option>Normal</option><option>Standby</option><option>Barriers</option><option>Defer for review</option></select>
+        </label>
+        <label>Reason <textarea name="reason" required maxlength="500" rows="2"></textarea></label>
+        <button type="submit">Record Decision</button>
+      </form>
+      <p id="officer-status" role="status">Decisions are recorded on this browser.</p>
+      <ul id="officer-history"></ul>
+      <h3>Area Manager · Rule 8</h3>
+      <p>High-flow events across nine winters. The first and last four groups exclude 2020/21.</p>
+      <ul id="plan-winter"></ul>
+      <p>High-flow event counts cannot establish actual flood damage or the need for permanent flood defences.</p>
+      <p><strong>Rule 9.</strong> Contact the council’s area office about coastal or tidal flooding, road closures, insurance, or individual homes.</p>
+    </section>
+    <section id="historical-analysis" class="dashboard-view" aria-labelledby="historical-heading" hidden>
+      <h2 id="historical-heading">Historical Analysis</h2>
+      <p class="dashboard-note">High-flow events are modelled indicators, not confirmed flood incidents. Event frequency alone cannot establish damage or the need for permanent defences.</p>
+      <p id="historical-leaders" role="status">Loading the historical analysis…</p>
+      <div class="chart-grid">
+        <article class="dashboard-card">
+          <h3>Total high-flow events</h3><p class="muted">Nine winters · 2016/17 to 2024/25</p>
+          <div class="chart-frame"><canvas id="chart-events" role="img" aria-label="Total high-flow events by town"></canvas></div>
+          <details><summary>Chart data</summary><ul id="data-events"></ul></details>
+        </article>
+        <article class="dashboard-card">
+          <h3>First four vs last four winters</h3><p class="muted">Leading towns · middle winter excluded</p>
+          <div class="chart-frame"><canvas id="chart-winters" role="img" aria-label="First four and last four winter events for leading towns"></canvas></div>
+          <details><summary>Chart data</summary><ul id="data-winters"></ul></details>
+        </article>
+        <article class="dashboard-card">
+          <h3>Historical thresholds</h3><p class="muted">2015–2024 baseline · m³/s</p>
+          <div class="chart-frame"><canvas id="chart-thresholds" role="img" aria-label="P95 and P99 thresholds by town in cubic metres per second"></canvas></div>
+          <details><summary>Chart data</summary><ul id="data-thresholds"></ul></details>
+        </article>
+        <article class="dashboard-card">
+          <header class="section-header"><h3>Forecast against thresholds</h3>
+            <label for="historical-town">Town <select id="historical-town"></select></label></header>
+          <p id="historical-forecast-status" class="muted">Waiting for the river forecast.</p>
+          <div class="chart-frame"><canvas id="chart-forecast" role="img" aria-label="Three-day forecast and historical thresholds in cubic metres per second"></canvas></div>
+          <details><summary>Chart data</summary><ul id="data-forecast"></ul></details>
+        </article>
+      </div>
+      <p class="source-links"><a href="./data/historical_summary.json">Historical thresholds</a> · <a href="./data/winter_events.json">Winter results</a> · <a href="./evidence/river-validation.md">Methodology and validation</a></p>
+    </section>
+    <section id="settings" class="dashboard-view" aria-labelledby="settings-heading" hidden>
+      <h2 id="settings-heading">Settings</h2>
+      <p>API key entry is available only on localhost. Public AI access requires a secure backend.</p>
+      <div id="local-ai-controls" class="assistant-controls" hidden>
+        <label for="openai-session-key">OpenAI API key</label>
+        <input id="openai-session-key" type="password" autocomplete="off" spellcheck="false">
+        <label for="openai-model">Model</label>
+        <select id="openai-model">
+          <option value="gpt-5.4-nano">GPT-5.4 nano</option>
+          <option value="gpt-4.1-mini">GPT-4.1 mini</option>
+        </select>
+        <button id="openai-use-key" type="button">Use Session Key</button>
+        <button id="openai-test" type="button">Test Connection</button>
+        <button id="openai-clear-key" type="button">Clear Key</button>
+      </div>
+      <p id="openai-status" role="status">No session key configured.</p>
+    </section>
+    <section id="ai-assistant" class="dashboard-view" aria-labelledby="assistant-heading" hidden>
+      <header class="assistant-brand-header">
+        <img src="./assets/brand/river-watch-reversed.svg" alt="" width="303" height="112">
+        <h2 id="assistant-heading">AI Assistant</h2>
+        <p id="assistant-connection-badge" class="assistant-connection" data-connection="unverified" role="status">Connection not verified</p>
+      </header>
+      <div class="assistant-welcome">
+        <img src="./assets/brand/river-watch-icon.svg" alt="" width="44" height="39">
+        <p><strong>Welcome to River Watch.</strong> Ask about tonight’s plan, river forecasts, weather warnings or a what-if scenario.</p>
+      </div>
+      <p id="assistant-data-info">Questions and relevant project data, including operational notes, are sent to OpenAI. The Duty Officer makes the final decision.</p>
+      <div class="assistant-controls" role="group" aria-label="Suggested questions">
+        <button type="button" class="assistant-suggestion">What is tonight's recommended flood response plan?</button>
+        <button type="button" class="assistant-suggestion">Why is Clonmel currently classified as Normal?</button>
+        <button type="button" class="assistant-suggestion" data-scenario="fermoy-p99">What happens if Fermoy exceeds its P99 threshold?</button>
+        <button type="button" class="assistant-suggestion" data-scenario="bandon-no-barriers">What happens if Bandon requires barriers but has none available?</button>
+        <button type="button" class="assistant-suggestion">Which towns experienced the most historical high-flow events?</button>
+        <button type="button" class="assistant-suggestion">How does the Mallow van restriction affect crew allocation?</button>
+      </div>
+      <div id="assistant-scenarios" aria-live="polite"></div>
+      <ol id="assistant-conversation" class="assistant-conversation" aria-live="polite"></ol>
+      <form id="assistant-form" class="assistant-controls">
+        <label for="assistant-question">Your question</label>
+        <input id="assistant-question" type="text" maxlength="600" autocomplete="off" required>
+        <button id="assistant-send" type="submit">Send</button>
+      </form>
+      <p id="assistant-loading" class="assistant-loading" role="status" hidden>Refreshing data and preparing an explanation…</p>
+      <p id="assistant-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
