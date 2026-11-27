@@ -1,5 +1,9 @@
 # Prompt 12 — River Watch AI Assistant
 
+## Comparison and contextual warning regression
+
+The reported comparison and follow-up run through the simulated interface with the supplied test flows. Both towns are Normal before the warning. Fermoy is closer to each town-specific threshold on a percentage basis. The display uses the calculated conclusion when the mocked AI names the wrong town. The shared Orange warning is normalised and calculated once for the full group. Three-town and ambiguous references, explicit town precedence, crew capacity and scenario isolation were also exercised. All 52 automated tests passed. The tests did not make a live OpenAI request.
+
 ## Public session-key regression
 
 The simulated browser exercises the official GitHub Pages URL, authorisation header, transient key lifecycle, five mandatory questions, six keyless suggestions and refresh-before-answer behaviour. An open-ended follow-up receives recent conversation and newly refreshed project context. OpenAI responses were mocked. The JavaScript and Python suites passed 50 tests in total. Hosted authentication and live browser responses remain to be tested.

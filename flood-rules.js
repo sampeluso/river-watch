@@ -61,6 +61,8 @@
   }
 
   function calculatePlan(input, temporary = null) {
+    const changesByTown = new Map((Array.isArray(temporary) ? temporary : temporary ? [temporary] : [])
+      .map((change) => [change.town, change]));
     const now = input.now ?? Date.now();
     const historical = new Map((input.historical?.towns ?? []).map((row) => [row.town, row]));
     const definitions = new Map((input.towns ?? []).map((row) => [row.town, row]));
@@ -72,7 +74,7 @@
     const rows = names.map((town) => {
       const forecast = input.forecast?.towns?.[town];
       const thresholds = historical.get(town);
-      const changes = temporary?.town === town ? temporary : null;
+      const changes = changesByTown.get(town);
       const liveResources = ops.get(townKey(town)) ?? null;
       const resources = changes?.resources ? { ...liveResources, ...changes.resources } : liveResources;
       const resourcesReady = sheetFresh && resources && RESOURCE_FIELDS.every((key) =>
@@ -182,6 +184,15 @@
   }
 
   function scenario(input, changes) {
+    const group = Array.isArray(changes) ? changes : [changes];
+    if (!group.length || new Set(group.map((change) => change.town)).size !== group.length) {
+      throw new Error("Choose distinct monitored towns for the scenario.");
+    }
+    const now = input.now ?? Date.now();
+    return calculatePlan({ ...input, now }, group.map((change) => scenarioChange(change, now)));
+  }
+
+  function scenarioChange(changes, now) {
     const { town, flow, warningLevel, warningType, resources } = changes;
     if (!names.includes(town)) throw new Error("Choose a monitored town.");
     if (flow != null && !flowNumber(flow)) throw new Error("Flow must be a non-negative number.");
@@ -196,12 +207,11 @@
     if (flow == null && !warningLevel && !Object.keys(resources ?? {}).length) {
       throw new Error("Provide a hypothetical flow, warning or resource change.");
     }
-    const now = input.now ?? Date.now();
     const warning = warningLevel ? {
       level: warningLevel, type: warningType.trim(), onset: now, expiry: now + 48 * 3600000,
       hypothetical: true,
     } : null;
-    return calculatePlan(input, { town, flow, warning, resources });
+    return { town, flow, warning, resources };
   }
 
   const api = { calculatePlan, whatIf, scenario, allocate, getWinterResult, crewAreas };

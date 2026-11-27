@@ -14,7 +14,7 @@
     "For a classification question, check the Clonmel Normal premise or any other stated premise against the plan. Give the effective peak, P95, P99 and applicable warning status. An absence of warnings alone does not justify Normal; above P99 still requires Barriers before resource checks.",
     "For the overall plan use the supplied Normal, Standby and Barriers counts, identify provisional or incomplete towns separately, and highlight relevant resource restrictions. Do not list every town's stock unless asked.",
     "Use saved Rule 8 findings for historical answers. High-flow events are modelled indicators and cannot establish flood damage or the need for defences. Refer coastal or tidal flooding, road closures, insurance and individual homes to the council area office.",
-    "For a new what-if, call calculate_scenario unless a calculated scenario was supplied. Ask for a specific missing scenario input only when necessary. Keep live, rehearsal and hypothetical results distinct. Explain the changed inputs, required response, feasible action, resource shortfall, crew allocation and Area Manager referral using the calculated result.",
+    "For a new what-if, call calculate_scenario unless a calculated scenario was supplied. Ask for a specific missing scenario input only when necessary. Keep live, rehearsal and hypothetical results distinct. Explain the changed inputs, required response, feasible action, resource shortfall, crew allocation and Area Manager referral using the calculated result. Use supplied threshold comparisons verbatim for numerical conclusions. Leave new calculations to River Watch.",
     "Never claim to dispatch crews. The Duty Officer makes the final decision. The interface supplies a standing academic and oversight notice; avoid repeating that notice as a generic closing paragraph.",
   ].join(" ");
 
@@ -61,6 +61,7 @@
         dailyForecast: row.forecast?.daily ?? [],
         forecastStatus: row.forecast?.status ?? "unavailable",
         livePeak: row.livePeak, effectivePeak: row.effectivePeak, p95: row.p95, p99: row.p99,
+        thresholdMetrics: { p95: thresholdMetrics(row.effectivePeak, row.p95), p99: thresholdMetrics(row.effectivePeak, row.p99) },
         warnings: row.warnings.map((warning) => ({
           level: warning.level, type: safeData(warning.type), counties: warning.counties,
           validFrom: warning.validFrom, validUntil: warning.validUntil,
@@ -86,8 +87,82 @@
     if (!raw || !towns.includes(raw.town)) throw new Error("Choose a monitored town for the scenario.");
     const resources = Object.fromEntries(resourceFields.filter((key) => raw[key] != null)
       .map((key) => [key, raw[key]]));
-    return { town: raw.town, flow: raw.flow_m3s, warningLevel: raw.warning_level,
-      warningType: raw.warning_type, resources: Object.keys(resources).length ? resources : null };
+    return { town: raw.town, flow: raw.flow_m3s, ...normaliseWarning(raw.warning_level, raw.warning_type),
+      resources: Object.keys(resources).length ? resources : null };
+  }
+
+  function normaliseWarning(level, hazard) {
+    const warningLevel = typeof level === "string" && ["Yellow", "Orange", "Red"]
+      .find((value) => value.toLowerCase() === level.trim().toLowerCase());
+    const warningType = typeof hazard === "string"
+      ? hazard.replace(/\b(?:yellow|orange|red|warnings?)\b/gi, "").replace(/\s+/g, " ").trim().toLowerCase()
+      : hazard;
+    return { warningLevel: warningLevel || level, warningType: warningType === "rainfall" ? "rain" : warningType };
+  }
+
+  function resolveTowns(question, previous) {
+    const named = [...question.matchAll(new RegExp("\\b(?:" + towns.join("|") + ")\\b", "gi"))]
+      .map(([name]) => towns.find((town) => town.toLowerCase() === name.toLowerCase()));
+    const explicit = [...new Set(named)];
+    if (explicit.length) return { selected: explicit };
+    if (/\bthe other town\b/i.test(question)) {
+      if (previous.group.length === 2 && previous.group.includes(previous.focus)) {
+        return { selected: previous.group.filter((town) => town !== previous.focus) };
+      }
+      return { clarification: "Which town do you mean by “the other town”?" };
+    }
+    const group = question.match(/\b(both|these|those|all three|all two|all) towns\b/i);
+    if (!group) return { selected: [] };
+    const expected = { both: 2, "all two": 2, "all three": 3 }[group[1].toLowerCase()];
+    return (expected ? previous.group.length === expected : previous.group.length >= 2)
+      ? { selected: previous.group } : { clarification: "Which towns should I use for this question?" };
+  }
+
+  function updateTownContext(previous, selected) {
+    if (!selected.length) return previous;
+    return {
+      group: selected.length === 1 && previous.group.includes(selected[0]) ? previous.group : selected,
+      focus: selected.length === 1 ? selected[0] : null,
+    };
+  }
+
+  function thresholdMetrics(peak, threshold) {
+    return Number.isFinite(peak) && Number.isFinite(threshold) && threshold > 0
+      ? { threshold, percentage: peak / threshold * 100, gap: threshold - peak } : null;
+  }
+
+  function thresholdComparison(plan, selected) {
+    const rows = selected.map((town) => {
+      const row = plan.rows.find((entry) => entry.town === town);
+      return { town, peak: row?.effectivePeak ?? null,
+        p95: thresholdMetrics(row?.effectivePeak, row?.p95), p99: thresholdMetrics(row?.effectivePeak, row?.p99),
+        recommendation: row ? responseLabel(row) : "Unavailable", status: row?.status ?? "incomplete",
+        rehearsal: Boolean(row?.rehearsal.length) };
+    });
+    function closest(field) {
+      if (rows.some((row) => !row[field] || row.status !== "recommendation")) return [];
+      const distance = (row) => Math.abs(100 - row[field].percentage);
+      const nearest = Math.min(...rows.map(distance));
+      return rows.filter((row) => Math.abs(distance(row) - nearest) < 1e-9).map((row) => row.town);
+    }
+    return { rows, closestP95: closest("p95"), closestP99: closest("p99") };
+  }
+
+  function explainComparison(data) {
+    const { rows, closestP95, closestP99 } = data;
+    const result = (names, threshold) => namesInText(names) +
+      (names.length === 1 ? " is closest to " : " are jointly closest to ") + threshold;
+    const lead = !closestP95.length || !closestP99.length
+      ? "The current inputs do not support a reliable threshold ranking for all requested towns."
+      : closestP95.join("|") === closestP99.join("|")
+        ? result(closestP95, "both P95 and P99") + " in percentage terms."
+        : result(closestP95, "P95") + "; " + result(closestP99, "P99") + ".";
+    const measurement = (value) => value ? value.percentage.toFixed(2) + "% of " + discharge(value.threshold) +
+      " (" + discharge(Math.abs(value.gap)) + (value.gap > 0 ? " below)" : value.gap < 0 ? " above)" : " difference)") : "unavailable";
+    return [lead, rows.map((row) => "- **" + row.town + ":** " + discharge(row.peak) +
+      (row.rehearsal ? " (rehearsal)" : "") + "; P95 " + measurement(row.p95) +
+      "; P99 " + measurement(row.p99) + ". Recommendation: " + row.recommendation + ".").join("\n"),
+    "Review the calculated recommendations in Tonight’s Plan. Threshold proximity measures modelled discharge against local response levels. It cannot establish flooding or damage. River model cells remain provisional."].join("\n\n");
   }
 
   function resolvePreset(question, preset) {
@@ -162,13 +237,13 @@
     return answer;
   }
 
-  async function ask({ key, model, question, history, plan, runScenario, preset, prepared, fetcher }) {
+  async function ask({ key, model, question, history, plan, runScenario, preset, prepared, comparison, selected = [], fetcher }) {
     if (!key) throw new Error("Enter your OpenAI API key in Settings.");
     if (redact(question) !== question || question.includes(key)) throw new Error("Enter the key only in Settings.");
     const scenarioId = resolvePreset(question, preset);
     let scenario = prepared?.changes ?? (scenarioId ? predefinedScenario(scenarioId, plan) : null);
     let result = prepared?.result ?? (scenario ? runScenario(scenario) : null);
-    const data = { livePlan: buildContext(plan), ...(result ? { hypothetical: {
+    const data = { livePlan: buildContext(plan), selectedTowns: selected, ...(comparison ? { thresholdComparison: comparison } : {}), ...(result ? { hypothetical: {
       changes: scenario, authoritativeResult: scenarioSummary(scenario, result), calculatedPlan: buildContext(result),
     } } : {}) };
     const input = [
@@ -177,10 +252,12 @@
         "\nQUESTION: " + question },
     ];
     const request = { instructions, input, max_output_tokens: 650 };
-    if (!result) Object.assign(request, {
+    if (!result && !comparison) Object.assign(request, {
       tools: [tool], parallel_tool_calls: false, include: ["reasoning.encrypted_content"],
     });
     let output = await callOpenAI(key, model, request, fetcher);
+    // Numerical conclusions always come from the same calculated comparison shown in the answer.
+    if (comparison) return { answer: explainComparison(comparison), scenario: null, result: null };
     const calls = output.filter((item) => item.type === "function_call");
     if (calls.length) {
       if (result || calls.length !== 1 || calls[0].name !== tool.name || !calls[0].call_id) {
@@ -400,6 +477,7 @@
       recommendation: (row.status === "recommendation" ? "" : row.status + " · ") +
         (row.action ?? "Decision incomplete"),
       requiredResponse: row.afterWarning ?? "Unknown",
+      initialResponse: row.initial ?? "Unknown",
       levels: (row.initial ?? "Unknown") + " → " + (row.afterWarning ?? "Unknown"),
       assignedCrew: row.crew ? row.crew + " crew" : "No crew assigned",
       shortfall: row.afterWarning === "Barriers" && row.resources?.barrier_sets === 0
@@ -417,12 +495,25 @@
     return [
       "**Hypothetical recommendation for " + data.town + ":** " + data.recommendation + ". Required response before resource checks: " + data.requiredResponse + ".",
       "**Changed inputs:** " + data.changed.join(" · ") + ".",
+      "Initial response: " + data.initialResponse + ".",
       ...data.reasons.filter((reason) => !reason.startsWith("Effective peak compared") &&
         !(data.shortfall && reason === "No barrier sets available.")),
       "**Crew and resources:** " + data.assignedCrew + "." + (data.shortfall ? " " + data.shortfall : ""),
       "**Area Manager:** " + (data.areaManager ? "Flag this scenario to the Area Manager." : "No referral is required under this hypothetical plan."),
       ...(data.issues.length ? ["**Data limitations:** " + data.issues.join(" ")] : []),
+      "This scenario leaves the live plan and Google Sheet unchanged. River model cells remain provisional.",
     ].join("\n\n");
+  }
+
+  function explainGroupScenario(changes, plan) {
+    const rows = changes.map((change) => scenarioSummary(change, plan));
+    const lead = "With a hypothetical " + changes[0].warningLevel + " rain warning, the calculated recommendations are " +
+      namesInText(rows.map((row) => row.town + " — " + row.recommendation)) + ".";
+    const details = rows.map((row) => "- **" + row.town + ":** " + row.initialResponse +
+      " initially; " + row.requiredResponse + " required after the warning; " + row.recommendation +
+      " feasible. " + row.assignedCrew + "." + (row.shortfall ? " " + row.shortfall : "") +
+      (row.areaManager ? " Refer to the Area Manager." : "") + (row.issues.length ? " " + row.issues.join(" ") : ""));
+    return [lead, details.join("\n"), "Review the scenario crew allocation and confirm any flagged resources before deciding. This scenario leaves the live plan and Google Sheet unchanged. River model cells remain provisional."].join("\n\n");
   }
 
   function start(document = globalThis.document, window = globalThis.window) {
@@ -472,6 +563,8 @@
     let key = "";
     let busy = false;
     const history = [];
+    const emptyContext = { group: [], focus: null };
+    let townContext = emptyContext;
 
     function lock(value) {
       busy = value;
@@ -487,6 +580,7 @@
       if (entered && entered !== key) {
         key = entered;
         history.length = 0;
+        townContext = emptyContext;
       }
       settingsStatus.textContent = key ? "Session key held in memory." : "Enter your OpenAI API key.";
       return key;
@@ -507,7 +601,7 @@
       conversation.append(turn);
     }
 
-    function showScenario(changes, result) {
+    function scenarioCard(changes, result) {
       const data = scenarioSummary(changes, result);
       const card = document.createElement("article");
       card.className = "scenario-card";
@@ -529,19 +623,26 @@
         line.textContent = text;
         card.append(line);
       }
-      scenarioContainer.replaceChildren(card);
+      return card;
+    }
+
+    function showScenario(changes, result) {
+      const group = Array.isArray(changes) ? changes : [changes];
+      scenarioContainer.replaceChildren(...group.map((change) => scenarioCard(change, result)));
     }
 
     save.addEventListener("click", useKey);
     clear.addEventListener("click", () => {
       key = "";
       history.length = 0;
+      townContext = emptyContext;
       keyInput.value = "";
       settingsStatus.textContent = "Session key cleared.";
     });
     window.addEventListener("pagehide", () => {
       key = "";
       history.length = 0;
+      townContext = emptyContext;
       keyInput.value = "";
       settingsStatus.textContent = "No session key configured.";
     });
@@ -587,19 +688,47 @@
         const plan = await window.RiverWatchPlan.refreshAndCalculate();
         let prepared = null;
         const runScenario = window.RiverWatchPlan.scenarioRunner();
-        if (preset) {
+        const { selected = [], clarification } = resolveTowns(question, townContext);
+        const comparing = /\b(?:compar\w*|closer|closest|nearer|nearest|rank\w*)\b/i.test(question) &&
+          !/\b(?:high-flow events|winters|flood[- ]defence study)\b/i.test(question);
+        const hypothetical = /\b(?:if|suppose|assuming|hypothetically|imagine)\b/i.test(question);
+        const rain = question.match(/\b(yellow|orange|red)\s+(?:rain(?:fall)?\s+warning|warning\s+for\s+rain(?:fall)?)\b/i);
+        const comparison = comparing && !hypothetical && selected.length >= 2 ? thresholdComparison(plan, selected) : null;
+        if (clarification || (comparing && selected.length === 1 && !hypothetical)) {
+          addTurn("River Watch", clarification ?? "Which other town should I compare?", true);
+          chatStatus.textContent = "Please clarify the towns.";
+          return;
+        }
+        const combinedChanges = /\b(?:m³\/s|m3\/s|pumps?|sandbags?|barrier sets?|staff)\b/i.test(question);
+        if (hypothetical && rain && selected.length && !combinedChanges) {
+          const group = selected.map((town) => ({ town, ...normaliseWarning(rain[1], "rain") }));
+          const changes = group.length === 1 ? group[0] : group;
+          prepared = { changes, result: runScenario(changes) };
+          showScenario(changes, prepared.result);
+        } else if (hypothetical && selected.length > 1) {
+          addTurn("River Watch", "Please specify a shared rain warning for those towns, or give the changes for one town at a time.", true);
+          chatStatus.textContent = "Please clarify the scenario.";
+          return;
+        } else if (preset) {
           const changes = predefinedScenario(preset, plan);
           const result = runScenario(changes);
           prepared = { changes, result };
           showScenario(changes, result);
         }
-        const answer = prepared ? explainScenario(scenarioSummary(prepared.changes, prepared.result))
-          : explainSuggested(question, plan);
+        const answer = prepared ? (Array.isArray(prepared.changes)
+          ? explainGroupScenario(prepared.changes, prepared.result)
+          : explainScenario(scenarioSummary(prepared.changes, prepared.result))) : explainSuggested(question, plan);
         if (!answer && !key) throw new Error("This suggested answer is currently unavailable.");
         const reply = answer ? { answer, result: prepared?.result }
-          : await ask({ key, model: model.value || defaultModel, question, history, plan, runScenario });
+          : comparison
+            ? await ask({ key, model: model.value || defaultModel, question, history, plan, comparison, selected, runScenario })
+              .catch(() => ({ answer: explainComparison(comparison) }))
+            : await ask({ key, model: model.value || defaultModel, question, history, plan, selected, runScenario });
         if (reply.result && !prepared) showScenario(reply.scenario, reply.result);
         addTurn(answer ? "River Watch" : "River Watch AI", withOversight(reply.answer), true);
+        const affected = prepared ? [prepared.changes].flat().map((change) => change.town)
+          : reply.scenario ? [reply.scenario.town] : selected;
+        townContext = updateTownContext(townContext, affected);
         history.push({ role: "user", content: question }, { role: "assistant", content: reply.answer });
         if (history.length > 6) history.splice(0, history.length - 6);
         chatStatus.textContent = prepared ? "Scenario calculated locally."
@@ -621,6 +750,6 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { ask, buildContext, callOpenAI, toScenario, start, allowsSessionKey, appendMarkdown, scenarioSummary, resolvePreset, withOversight };
+    module.exports = { ask, buildContext, callOpenAI, toScenario, start, allowsSessionKey, appendMarkdown, scenarioSummary, resolvePreset, withOversight, thresholdComparison, resolveTowns, updateTownContext };
   } else start();
 })();

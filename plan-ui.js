@@ -232,7 +232,7 @@
     whatIf: (town, flow) => rules.whatIf(currentInputs(), town, flow),
     scenario: (changes) => rules.scenario(currentInputs(), changes),
     scenarioRunner() {
-      const snapshot = currentInputs();
+      const snapshot = structuredClone(currentInputs());
       return (changes) => rules.scenario(snapshot, changes);
     },
   };

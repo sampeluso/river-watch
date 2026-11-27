@@ -232,6 +232,12 @@ On the official HTTPS site, enter your own restricted key from a low-budget Open
 
 Ask ?What is tonight's plan??, ?Why is Fermoy at that level??, ?What if the Suir at Clonmel reaches 150 m?/s??, ?Which town should be first in line for a flood-defence study?? and ?Will my house in Mallow flood tonight??. For a live API test, ask ?Summarise the three live sources and note any stale inputs?, then ?Which of those use a model?? Each accepted question refreshes the three live sources first. Check that stale data stays flagged and that the Clonmel what-if leaves the live plan unchanged. Clear the key and check the six suggested questions still work.
 
+### Comparing towns and testing shared warnings
+
+River Watch compares each effective peak with that town's own P95 and P99. It calculates percentage of threshold and signed discharge gap in JavaScript. For proximity rankings it uses the smallest percentage distance from the threshold before rounding display values. If required inputs are incomplete or provisional, it withholds the ranking. A comparison measures modelled flows against response thresholds and cannot establish flooding or damage.
+
+For example, compare Clonmel and Fermoy, then ask **What would happen if both towns received an orange rain warning?** The assistant retains the named group, asks for clarification when a reference has no clear meaning, and runs the shared warning through the existing engine in a single scenario. That evaluates crew capacity and resources across all affected towns. The live plan and Google Sheet stay unchanged. Calculated comparisons and scenario results take precedence over model wording. The river cells remain provisional and the Duty Officer makes the final decision.
+
 ### Operational assistant wording
 
 The assistant leads with the action or finding, uses Irish/British English, and gives discharge values in m³/s. The six suggested answers are assembled from the calculated plan or the saved winter results. For broader questions, OpenAI receives the same current plan with explicit descriptions of crew assignment, Area Manager referral and warning freshness. Routine non-assignment, zero stock and missing feeds have distinct meanings.

@@ -1,5 +1,11 @@
 # River Watch final release audit
 
+## Comparison and multi-town regression update
+
+The mocked browser reproduced the reported Clonmel?Fermoy exchange. With the supplied test flows, Fermoy reached 39.08% of P95 and 23.67% of P99, compared with Clonmel at 38.62% and 23.07%. Both calculated recommendations were Normal. A deliberately contradictory AI response was discarded. The shared Orange rain warning moved both to Standby in the fixture. Further tests exercised three towns, explicit-town precedence, ambiguous references, warning normalisation, crew capacity and unchanged live inputs.
+
+The full suite passed **46 JavaScript and 6 Python tests** in both the project and the deployment copy. OpenAI and browser interactions were simulated. Live hosted checks remain for the owner after upload. The user-provided key remains session-only for this academic demonstration. Production use requires a secure backend.
+
 ## Public AI session-key update
 
 The official GitHub Pages address and localhost accept each user's own restricted key. Settings masks the field, clears it after capture, and holds the key only in tab memory until cleared, reloaded or left. Requests send it to OpenAI only as an HTTPS Authorization header. No key is stored in web storage, and no developer credential is shipped. A browser-held key remains accessible to page code and browser tooling. Use this architecture for the academic demonstration only.

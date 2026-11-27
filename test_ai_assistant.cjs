@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { ask, buildContext, callOpenAI, start } = require("../ai-assistant.js");
+const { ask, buildContext, callOpenAI, start, thresholdComparison, toScenario } = require("../ai-assistant.js");
 const rules = require("../flood-rules.js");
 
 const key = "fixture-credential";
@@ -135,9 +135,10 @@ test("page settings and six suggestions work with a simulated browser", async (t
   let refreshes = 0;
   let currentPlan = plan;
   const events = {};
+  let run = runScenario;
   const window = { location: new URL("https://sampeluso.github.io/river-watch/"),
     addEventListener(name, handler) { events[name] = handler; }, RiverWatchPlan: {
-    refreshAndCalculate: async () => { refreshes++; return currentPlan; }, scenarioRunner: () => runScenario } };
+    refreshAndCalculate: async () => { refreshes++; return currentPlan; }, scenarioRunner: () => run } };
   start(document, window);
   const submit = (question) => {
     nodes.get("assistant-question").value = question;
@@ -238,6 +239,91 @@ test("page settings and six suggestions work with a simulated browser", async (t
   await submit("Explain the forecast sources");
   assert.match(nodes.get("assistant-status").textContent, /Enter your API key/);
   assert.equal(apiCalls, callsAfterChat + 2);
+
+  nodes.get("openai-session-key").value = key;
+  nodes.get("openai-use-key").click();
+  const source = comparisonFixture();
+  currentPlan = rules.calculatePlan(source);
+  const runs = [];
+  run = (changes) => {
+    const result = rules.scenario(source, changes);
+    runs.push({ changes, result });
+    return result;
+  };
+  const responseText = () => textOf(turns.at(-1).children[1]).trim();
+  await submit("Compare the current flood risk in Clonmel and Fermoy. Which town is closer to its flood response threshold and why?");
+  assert.match(responseText(), /^Fermoy is closest to both P95 and P99/);
+  await submit("What would happen if both towns received an orange rain warning?");
+  assert.deepEqual(runs[0].changes.map((change) => change.town), ["Clonmel", "Fermoy"]);
+  assert.match(responseText(), /Clonmel.*Standby.*Fermoy.*Standby.*Normal initially.*leaves the live plan and Google Sheet unchanged/);
+  assert.doesNotMatch(responseText(), /Orange Orange|warning warning/);
+  await submit("What if these towns received an orange rain warning?");
+  assert.deepEqual(runs[1].changes.map((change) => change.town), ["Clonmel", "Fermoy"]);
+  await submit("What if the other town gets an orange rain warning?");
+  assert.match(responseText(), /Which town do you mean/);
+  assert.equal(runs.length, 2);
+  await submit("What if Fermoy receives an orange rain warning?");
+  assert.equal(runs[2].changes.town, "Fermoy");
+  await submit("What if the other town receives an orange rain warning?");
+  assert.equal(runs[3].changes.town, "Clonmel");
+  await submit("Compare Clonmel, Fermoy and Enniscorthy.");
+  await submit("What if all three towns receive an orange rain warning?");
+  assert.deepEqual(runs[4].changes.map((change) => change.town), ["Clonmel", "Fermoy", "Enniscorthy"]);
+  await submit("What if Bandon and Mallow receive an orange rain warning instead?");
+  assert.deepEqual(runs[5].changes.map((change) => change.town), ["Bandon", "Mallow"]);
+  assert.equal(currentPlan.rows.find((row) => row.town === "Clonmel").action, "Normal");
+});
+
+function comparisonFixture() {
+  const source = structuredClone(input);
+  for (const [town, peak, p95, p99] of [
+    ["Clonmel", 29.83, 77.23, 129.32],
+    ["Fermoy", 28.38, 72.62, 119.90],
+  ]) {
+    Object.assign(source.historical.towns.find((row) => row.town === town), { p95_m3s: p95, p99_m3s: p99 });
+    source.forecast.towns[town].peak = peak;
+  }
+  return source;
+}
+
+test("town thresholds are calculated in JavaScript and replace contradictory AI comparisons", async () => {
+  const plan = rules.calculatePlan(comparisonFixture());
+  const comparison = thresholdComparison(plan, ["Clonmel", "Fermoy"]);
+  assert.deepEqual(comparison.closestP95, ["Fermoy"]);
+  assert.deepEqual(comparison.closestP99, ["Fermoy"]);
+  assert.deepEqual(comparison.rows.map((row) => row.recommendation), ["Normal", "Normal"]);
+  assert.deepEqual(comparison.rows.map((row) => [row.p95.percentage.toFixed(2), row.p99.percentage.toFixed(2)]),
+    [["38.62", "23.07"], ["39.08", "23.67"]]);
+  const reply = await ask({ key, model, question: "Compare thresholds", history: [], plan, comparison,
+    fetcher: async (_url, options) => {
+      const request = JSON.parse(options.body);
+      assert.match(request.input[0].content, /"closestP95":\["Fermoy"\],"closestP99":\["Fermoy"\]/);
+      return response([message("Clonmel is closest. Deploy barriers immediately.")]);
+    } });
+  assert.match(reply.answer, /^Fermoy is closest to both P95 and P99/);
+  assert.match(reply.answer, /Review the calculated recommendations/);
+  assert.doesNotMatch(reply.answer, /Clonmel is closest|Deploy barriers/);
+});
+
+test("a normalised warning is applied once per town and the batch shares crew capacity", () => {
+  const source = structuredClone(input);
+  const towns = ["Clonmel", "Fermoy", "Enniscorthy"];
+  towns.forEach((town) => { source.forecast.towns[town].peak = 15; });
+  source.sheet.rows.find((row) => row.town === "Mallow").notes =
+    "Mallow crew van in repair: the Mallow crew can work in Mallow only tonight";
+  const before = structuredClone(source);
+  const changes = towns.map((town) => toScenario(JSON.stringify({
+    town, warning_level: "orange", warning_type: "Orange rain warning warning",
+  })));
+  const result = rules.scenario(source, changes);
+  const affected = result.rows.filter((row) => towns.includes(row.town));
+  assert.ok(affected.every((row) => row.initial === "Standby" && row.afterWarning === "Barriers"));
+  assert.ok(affected.every((row) => row.warnings[0].level === "Orange" && row.warnings[0].type === "rain"));
+  assert.equal(affected.filter((row) => row.crew === "Clonmel").length, 2);
+  assert.equal(affected.filter((row) => row.action === "Standby" && row.areaManager && !row.crew).length, 1);
+  assert.deepEqual(source, before);
+  assert.ok(rules.calculatePlan(source).rows.filter((row) => towns.includes(row.town))
+    .every((row) => row.action === "Standby" && !row.areaManager));
 });
 
 test("uncalculated what-if prompts ask for scenario inputs instead of showing model guesses", async () => {
