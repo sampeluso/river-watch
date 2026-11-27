@@ -99,10 +99,14 @@
     if (hypothetical && /\bbandon\b/.test(text) && /\bbarriers?\b/.test(text) && barrierNeed && noSets) {
       return "bandon-no-barriers";
     }
+    if (/^what if (?:the suir at )?clonmel reaches 150\s*m(?:³|3)\/?s[?.!]*$/.test(text.trim())) {
+      return "clonmel-150";
+    }
     return null;
   }
 
   function predefinedScenario(id, plan) {
+    if (id === "clonmel-150") return { town: "Clonmel", flow: 150 };
     if (!["fermoy-p99", "bandon-no-barriers"].includes(id)) throw new Error("Unknown scenario.");
     const town = id === "fermoy-p99" ? "Fermoy" : "Bandon";
     const p99 = plan.rows.find((row) => row.town === town)?.p99;
@@ -258,7 +262,10 @@
 
   function explainSuggested(question, plan) {
     const text = question.toLowerCase().replace(/[’']/g, "").replace(/[?.!]+$/, "").trim();
-    if (text === "what is tonights recommended flood response plan") {
+    if (/\b(?:my|our) (?:house|home|property)\b|\b(?:coastal flooding|tidal flooding|road closures?|insurance)\b/.test(text)) {
+      return "River Watch cannot answer questions about individual properties, coastal or tidal flooding, road closures or insurance. Contact the council’s area office. Town-level modelled river discharge cannot determine whether a particular home will flood.";
+    }
+    if (["what is tonights recommended flood response plan", "what is tonights plan", "whats tonights plan"].includes(text)) {
       const counts = countActions(plan);
       const referrals = plan.rows.filter((row) => row.areaManager).map((row) => row.town);
       const rehearsals = plan.rows.filter((row) => row.rehearsal.length).map((row) => row.town);
@@ -281,7 +288,7 @@
         "**Next action:** Review Tonight’s Plan and confirm crew coverage and resources before recording the decision.",
       ].join("\n\n");
     }
-    if (text.startsWith("why is ") && /\b(?:classified|normal|standby|barriers)\b/.test(text)) {
+    if (text.startsWith("why is ") && /\b(?:classified|normal|standby|barriers|at that level)\b/.test(text)) {
       const row = plan.rows.find((entry) => text.startsWith("why is " + entry.town.toLowerCase() + " "));
       if (!row) return null;
       const destination = row.afterWarning;
@@ -298,14 +305,19 @@
         ...(row.status !== "recommendation" ? ["Check the flagged inputs before making a decision."] : []),
       ].join("\n\n");
     }
-    if (text === "which towns experienced the most historical high-flow events") {
+    const studyQuestion = /\bflood[- ]defence study\b/.test(text);
+    if (studyQuestion || text === "which towns experienced the most historical high-flow events") {
       if (!plan.winter) return "The nine-winter ranking is unavailable; the saved data do not support naming a leader.";
       const leaders = plan.winter.leaders;
-      return namesInText(leaders.map((row) => row.town)) + (leaders.length > 1 ? " tied for the most" : " recorded the most") +
+      return (studyQuestion ? (leaders.length > 1
+        ? "Rule 8 supports a joint screening shortlist, with no single first-ranked town. "
+        : "Rule 8 identifies " + leaders[0].town + " for initial screening. ") : "") +
+        namesInText(leaders.map((row) => row.town)) + (leaders.length > 1 ? " tied for the most" : " recorded the most") +
         " high-flow events, with **" + plan.winter.mostEvents + "**" + (leaders.length > 1 ? " each" : "") +
         " across nine winters.\n\n**First four winters vs last four** (middle winter excluded):\n" +
         leaders.map((row) => "- " + row.town + ": " + row.firstFour + " vs " + row.lastFour).join("\n") +
-        "\n\nThese are modelled high-flow events. They do not establish actual flood damage or the need for permanent defences.";
+        "\n\nThese are modelled high-flow events. They do not establish actual flood damage or the need for permanent defences." +
+        (studyQuestion ? " Compare documented impacts and exposure before prioritising a study." : "");
     }
     if (text === "how does the mallow van restriction affect crew allocation") {
       if (plan.sources?.sheet?.freshness !== "fresh") return "The current Mallow van restriction cannot be confirmed because the team resource data are missing or stale.\n\nCheck the live Sheet notes before relying on crew coverage.";
@@ -333,7 +345,8 @@
       : answer + "\n\nThe Duty Officer makes the final decision.";
   }
 
-  function isLocalDemo(location) {
+  function allowsSessionKey(location) {
+    if (location?.origin === "https://sampeluso.github.io" && /^\/river-watch(?:\/|$)/.test(location.pathname)) return true;
     return ["http:", "https:"].includes(location?.protocol) &&
       ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   }
@@ -414,7 +427,7 @@
 
   function start(document = globalThis.document, window = globalThis.window) {
     const find = (id) => document.getElementById(id);
-    const local = isLocalDemo(window.location);
+    const aiEnabled = allowsSessionKey(window.location);
     const keyInput = find("openai-session-key");
     const model = find("openai-model");
     const save = find("openai-use-key");
@@ -432,7 +445,7 @@
         connectionBadge.dataset.connection = connected ? "verified" : testing ? "testing" : "unverified";
         connectionBadge.textContent = connected ? "Connection verified"
           : testing ? "Testing connection"
-          : !local ? "Local AI only" : "Connection not verified";
+          : !aiEnabled ? "AI unavailable on this address" : "Connection not verified";
         connectionBadge.title = connected || testing || !status.startsWith("Connection successful for")
           ? status : "Test the currently selected model in Settings.";
       };
@@ -449,12 +462,12 @@
     const suggestions = [...document.querySelectorAll(".assistant-suggestion")];
     const scenarioContainer = find("assistant-scenarios");
     const loading = find("assistant-loading");
-    find("local-ai-controls").hidden = !local;
-    form.hidden = !local;
-    find("assistant-data-info").hidden = !local;
-    if (!local) {
-      settingsStatus.textContent = "Public AI access requires a secure backend. API key entry is disabled here.";
-      chatStatus.textContent = "All six suggested questions work without an API key. Open-ended AI requires a secure backend or a local demonstration.";
+    find("local-ai-controls").hidden = !aiEnabled;
+    form.hidden = !aiEnabled;
+    find("assistant-data-info").hidden = !aiEnabled;
+    if (!aiEnabled) {
+      settingsStatus.textContent = "Session keys are supported on the official River Watch HTTPS site and on localhost.";
+      chatStatus.textContent = "All six suggested questions work without an API key.";
     }
     let key = "";
     let busy = false;
@@ -463,15 +476,18 @@
     function lock(value) {
       busy = value;
       loading.hidden = !value;
-      for (const control of [send, save, clear, testConnection, model]) control.disabled = value || !local;
+      for (const control of [send, save, clear, testConnection, model, keyInput]) control.disabled = value || !aiEnabled;
       for (const control of suggestions) control.disabled = value;
     }
 
     function useKey() {
-      if (!local) return "";
+      if (!aiEnabled) return "";
       const entered = keyInput.value.trim();
       keyInput.value = "";
-      if (entered) key = entered;
+      if (entered && entered !== key) {
+        key = entered;
+        history.length = 0;
+      }
       settingsStatus.textContent = key ? "Session key held in memory." : "Enter your OpenAI API key.";
       return key;
     }
@@ -519,11 +535,13 @@
     save.addEventListener("click", useKey);
     clear.addEventListener("click", () => {
       key = "";
+      history.length = 0;
       keyInput.value = "";
       settingsStatus.textContent = "Session key cleared.";
     });
     window.addEventListener("pagehide", () => {
       key = "";
+      history.length = 0;
       keyInput.value = "";
       settingsStatus.textContent = "No session key configured.";
     });
@@ -548,11 +566,12 @@
     async function submit(question, preset = null, suggested = false) {
       if (busy || !question) return;
       preset = resolvePreset(question, preset);
-      const publicSuggestion = !local && suggested;
-      if ((!local || !key) && !preset && !publicSuggestion) {
-        chatStatus.textContent = local
-          ? "Enter your API key in Settings and select Use Session Key or Test Connection."
-          : "AI chat requires a secure backend on public sites.";
+      if (!aiEnabled && !suggested) {
+        chatStatus.textContent = "Open the official River Watch HTTPS site or localhost for open-ended AI.";
+        return;
+      }
+      if (!key && !preset && !suggested) {
+        chatStatus.textContent = "Enter your API key in Settings and select Use Session Key or Test Connection.";
         return;
       }
       if (redact(question) !== question || (key && question.includes(key))) {
@@ -574,21 +593,18 @@
           prepared = { changes, result };
           showScenario(changes, result);
         }
-        if (publicSuggestion || (prepared && !key)) {
-          const answer = prepared
-            ? explainScenario(scenarioSummary(prepared.changes, prepared.result))
-            : explainSuggested(question, plan);
-          if (!answer) throw new Error("This suggested answer is currently unavailable.");
-          addTurn("River Watch", withOversight(answer), true);
-          chatStatus.textContent = prepared ? "Scenario calculated locally." : "Answer prepared from River Watch data.";
-          return;
-        }
-        const reply = await ask({ key, model: model.value || defaultModel, question, history, plan, prepared, runScenario });
+        const answer = prepared ? explainScenario(scenarioSummary(prepared.changes, prepared.result))
+          : explainSuggested(question, plan);
+        if (!answer && !key) throw new Error("This suggested answer is currently unavailable.");
+        const reply = answer ? { answer, result: prepared?.result }
+          : await ask({ key, model: model.value || defaultModel, question, history, plan, runScenario });
         if (reply.result && !prepared) showScenario(reply.scenario, reply.result);
-        addTurn("River Watch AI", withOversight(reply.answer), true);
+        addTurn(answer ? "River Watch" : "River Watch AI", withOversight(reply.answer), true);
         history.push({ role: "user", content: question }, { role: "assistant", content: reply.answer });
         if (history.length > 6) history.splice(0, history.length - 6);
-        chatStatus.textContent = reply.result ? "Hypothetical explanation complete." : "Explanation complete.";
+        chatStatus.textContent = prepared ? "Scenario calculated locally."
+          : answer ? "Answer prepared from River Watch data."
+          : reply.result ? "Hypothetical explanation complete." : "Explanation complete.";
       } catch (error) {
         chatStatus.textContent = error.message;
       } finally {
@@ -605,6 +621,6 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { ask, buildContext, callOpenAI, toScenario, start, isLocalDemo, appendMarkdown, scenarioSummary, resolvePreset, withOversight };
+    module.exports = { ask, buildContext, callOpenAI, toScenario, start, allowsSessionKey, appendMarkdown, scenarioSummary, resolvePreset, withOversight };
   } else start();
 })();

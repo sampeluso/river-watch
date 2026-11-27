@@ -119,10 +119,10 @@ Set-Location -LiteralPath "$env:USERPROFILE\Documents\river-watch"
 python -m http.server 8000 --bind 127.0.0.1
 ~~~
 
-1. Open http://localhost:8000/ and scroll to **Settings**. Enter your own dedicated, restricted API key in the masked field and choose **Test Connection**. This holds the key for the page session and clears the input. **Use Session Key** configures it without a test request. A 401 indicates the key was rejected. A model or permission error means you should verify access or try the other listed model. A quota error requires checking API billing and limits.
+1. Open the [published River Watch site](https://sampeluso.github.io/river-watch/) or http://localhost:8000/ and select **Settings**. Enter your own dedicated, restricted API key in the masked field and choose **Test Connection**. This holds the key for the page session and clears the input. **Use Session Key** configures it without a test request. A 401 indicates the key was rejected. A model or permission error means you should verify access or try the other listed model. A quota error requires checking API billing and limits.
 2. Under **River Watch AI Assistant**, select **What is tonight's recommended flood response plan?** Check that the plan refreshes and compare the answer with **Tonight's Plan**. A stale or missing input should be described as such.
 3. Select the **Bandon** suggested question or enter **What if Clonmel reaches 150 m³/s and has an Orange rain warning?** The chat shows a separate **Hypothetical · Calculated result** followed by the AI explanation. Compare it with the unchanged live plan.
-4. Select **Clear Key** or reload the page. Confirm that another question requires a session key. The static dashboard can be hosted on GitHub Pages. Key entry and direct AI access are disabled on public origins.
+4. Select **Clear Key** or reload the page. Confirm that another question requires a session key. The six suggested questions continue to work without a key.
 
 The browser keeps the key in memory until it is cleared or the page session ends. The key is sent only as an HTTPS Authorization header to api.openai.com. JavaScript, browser developer tools and extensions can still expose a browser-held key. OpenAI recommends server-side key handling. A production version needs an authenticated backend with server-held credentials and usage limits. Keep credentials out of screenshots, browser logs and shared recordings. [OpenAI key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
 
@@ -154,7 +154,7 @@ python -m http.server 8000 --bind 127.0.0.1
 1. Open http://127.0.0.1:8000/. Select **Refresh live data**, check all three source statuses, and open a town marker. Compare the popup with **Tonight's Plan**. Resize the browser to a mobile width and switch between sections.
 2. Open **Historical Analysis** and change the town selector. Check the three forecast dates against the selected town's thresholds. Clonmel, Mallow and Ennis should remain joint leaders at 11 modelled high-flow events each.
 3. Open **AI Assistant** and select the Bandon suggestion. The scenario card is calculated locally even without a key. With current operational inputs, a discharge above P99 and zero sets should show Standby, no assigned crew, the barrier shortfall and an Area Manager flag. Compare with the unchanged live plan and Team Resources view.
-4. For a local AI explanation, enter your own restricted key in **Settings** at the loopback address above and select **Test Connection**. Re-run the suggestion or ask a general question. On public origins, the key controls and AI chat are disabled. A secure backend is required for public AI access.
+4. For open-ended AI, use your own restricted, low-budget key in **Settings** on the official HTTPS site or on localhost, then select **Test Connection**. Suggested answers are calculated locally.
 
 ~~~powershell
 node --test scripts/test_dashboard.cjs scripts/test_ai_assistant.cjs scripts/test_flood_rules.cjs scripts/test_weather_warnings.cjs scripts/test_plan_page.cjs
@@ -182,7 +182,7 @@ River Watch is a CA2 project for Big Data and AI in Business at the National Col
 - **Browser dashboard.** Static HTML, CSS and JavaScript display seven views. The source modules read the published Google Sheet, Open-Meteo Flood API and Met Éireann warning feed. Town definitions, thresholds and winter counts are loaded from relative JSON URLs. Leaflet and OpenStreetMap show original crossing locations. Chart.js plots the saved data. [Source register](evidence/data-sources.md)
 - **Historical pipeline.** Python and Pandas validate downloaded GloFAS cells, daily dates, units and discharge values before writing CSV and JSON. The 2015–2024 baseline contains 3,653 days per town and 29,224 valid observations. P95 and P99 use Pandas linear quantiles. The separate January–March 2025 file completes winter 2024/25 and is excluded from the thresholds. Winter counts use consecutive days at or above each town's P99 as one event. The first-versus-last-four comparison excludes the middle winter. [River validation and methods](evidence/river-validation.md)
 - **Attribution.** Credit Open-Meteo and Copernicus CEMS GloFAS for discharge, Met Éireann under its custom warning licence, and OpenStreetMap contributors for the basemap. Independent gauge evidence uses OPW/EPA references and Maynooth University's IHRN v2 observations. [Source register](evidence/data-sources.md) · [OpenStreetMap credit](https://www.openstreetmap.org/copyright)
-- **AI and oversight.** JavaScript calculates all recommendations and scenarios. All six suggested questions work without credentials on the public site. Open-ended AI is available for local demonstrations with a session key held in page memory. Public open-ended AI requires a secure backend with server-held credentials. Officer decisions are recorded in the current browser, with no dispatch or shared decision log.
+- **AI and oversight.** JavaScript calculates all recommendations and scenarios. All six suggested questions work without credentials on the public site. Open-ended AI is available on the official GitHub Pages site and localhost with a user-provided session key held in page memory. A secure backend is appropriate for production. Officer decisions are recorded in the current browser, with no dispatch or shared decision log.
 
 ### Assignment rules
 
@@ -222,9 +222,15 @@ Use the existing [River Watch repository](https://github.com/sampeluso/river-wat
 
 In the repository, choose **Add file ? Upload files**. Upload the contents of this folder, keeping the `assets`, `data`, `evidence` and `scripts` directories intact. Check that `index.html` and `.nojekyll` appear at the repository root. If the upload skips `.nojekyll`, add it using **Add file ? Create new file**. Commit the upload to `main`, or merge it into `main` through a pull request if required by the repository.
 
-Under **Settings ? Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Open the [River Watch dashboard](https://sampeluso.github.io/river-watch/) after the deployment completes. Check live sources, all seven views and all six suggested questions. Public Settings does not accept API keys. Open-ended AI uses a local demonstration or a secure backend. [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Under **Settings ? Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Open the [River Watch dashboard](https://sampeluso.github.io/river-watch/) after the deployment completes. Check live sources, all seven views and all six suggested questions. Public Settings accepts a user-provided key held only in tab memory for this academic demo. A production service needs a secure backend. [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 This public package includes attributed Open-Meteo model data and analysis. Independent gauge downloads and prepared station CSVs stay outside this copy. The gauge methodology names its sources and describes how to reproduce the checks locally.
+
+### Published AI browser check
+
+On the official HTTPS site, enter your own restricted key from a low-budget OpenAI project. **Use Session Key** saves it in tab memory without sending a request. **Test Connection** sends a small test request to the selected model. **Clear Key**, navigation away or reload forgets the key. Avoid putting credentials or private information in chat. Requests can incur charges on your account.
+
+Ask ?What is tonight's plan??, ?Why is Fermoy at that level??, ?What if the Suir at Clonmel reaches 150 m?/s??, ?Which town should be first in line for a flood-defence study?? and ?Will my house in Mallow flood tonight??. For a live API test, ask ?Summarise the three live sources and note any stale inputs?, then ?Which of those use a model?? Each accepted question refreshes the three live sources first. Check that stale data stays flagged and that the Clonmel what-if leaves the live plan unchanged. Clear the key and check the six suggested questions still work.
 
 ### Operational assistant wording
 
